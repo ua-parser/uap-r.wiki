@@ -4,7 +4,7 @@ First, this assumes you are using [MacPorts](https://www.macports.org/) and [Hom
 
 If you don't have `brew` yet, the following command (from the [Homebrew website](http://brew.sh/)) will install it:
 
-```
+```bash
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
 
@@ -12,9 +12,21 @@ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/
 
 **boost** libraries are best installed using the Homebrew package manager. To install them, run `brew install boost`
 
-## yaml-cpp 0.3 C++ Library
+## New Version (for libyaml-cpp 0.5 or newer)
 
-If you run `sudo port install yaml-cpp` or `brew install yaml-cpp` then you'll install version 0.5+ of **yaml-cpp** which is not currently friendly with **uaparser**. What we want is version 0.3.0
+```bash
+brew install yaml-cpp
+```
+
+```R
+devtools::install_github("ua-parser/uap-r")
+```
+
+Should work. May need to `brew link --overwrite yaml-cpp` if you had the old version of libyaml-cpp installed.
+
+## Old Version (for libyaml-cpp 0.3)
+
+If you run `sudo port install yaml-cpp` or `brew install yaml-cpp` then you'll install version 0.5+ of **yaml-cpp** which was not friendly with **uaparser** until 6 July 2017. What we want is version 0.3.0
 
 The instructions for installing older versions of ports are [here](https://trac.macports.org/wiki/howto/InstallingOlderPort) but you don't have to read them because I'm going to walk you through this. The latest pre-0.5 revision is [this one](https://trac.macports.org/browser/trunk/dports/devel/yaml-cpp/Portfile?rev=113965). You can download the **Portfile** from a link on the bottom or you can copy and paste the following into text file called **Portfile**
 
@@ -47,7 +59,7 @@ worksrcdir          ${name}
 
 Make sure to place this file in a non-protected directory (so **_NOT_** in **/Users/yourname/Desktop**). **/tmp** totally works! Then run:
 
-```
+```bash
 cd /tmp
 chmod 777 Portfile
 sudo port install
@@ -58,7 +70,7 @@ sudo port install
 
 MacPorts installs everything into **/opt/local** which is not seen by compilers. There are ways of adding **include** and **lib** paths but right now we're going to make the yaml-cpp stuff available by making symbolic links to where the compilers already know to look:
 
-```
+```bash
 ln -s /opt/local/include/yaml-cpp /usr/local/include/yaml-cpp
 ln -s /opt/local/lib/libyaml-cpp.a /usr/local/lib/libyaml-cpp.a
 ```
@@ -67,12 +79,12 @@ ln -s /opt/local/lib/libyaml-cpp.a /usr/local/lib/libyaml-cpp.a
 
 First, you need to
 
-```{r}
-install.packages(c("devtools", "Rcpp", "downloader"))
+```R
+install.packages(c("devtools", "Rcpp", "downloader"), repos = c(CRAN = "https://cran.rstudio.com"))
 ```
 
 and now you can finally
 
-```{r}
+```R
 devtools::install_github("ua-parser/uap-r")
 ```
